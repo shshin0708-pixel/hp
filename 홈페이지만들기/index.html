@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>초록담기 - 반려식물을 위한 특별한 화분</title>
+    <!-- 폰트 및 아이콘 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS 스타일 --- */
+        :root {
+            --primary-color: #2e5a38; /* 짙은 녹색 */
+            --secondary-color: #f4f1ea; /* 베이지색 배경 */
+            --accent-color: #d4a373; /* 포인트 브라운 */
+            --text-color: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+
+        body {
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+        }
+
+        /* 헤더 */
+        header {
+            background-color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background-color: var(--accent-color);
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.7rem;
+        }
+
+        /* 히어로 섹션 (메인 배너) */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('images/banner.png');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* 상품 섹션 */
+        .container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 1rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+            font-size: 1.8rem;
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1.5rem;
+            border: 1px solid var(--primary-color);
+            background: transparent;
+            color: var(--primary-color);
+            cursor: pointer;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        /* 상품 카드 */
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            background-color: #ddd;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .add-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            width: 100%;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .add-btn:hover {
+            background-color: #1e3d26;
+        }
+
+        /* 푸터 */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        /* 모바일 대응 */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.8rem; }
+            nav ul { display: none; } /* 모바일 메뉴 생략 */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 헤더 -->
+    <header>
+        <a href="#" class="logo">초록담기 🌿</a>
+        <nav>
+            <ul>
+                <li><a href="#">홈</a></li>
+                <li><a href="#">모든 화분</a></li>
+                <li><a href="#">이달의 식물</a></li>
+                <li><a href="#">커뮤니티</a></li>
+            </ul>
+        </nav>
+        <div class="cart-icon" onclick="alert('장바구니 페이지로 이동합니다.')">
+            <i class="fas fa-shopping-cart fa-lg"></i>
+            <span class="cart-count" id="cartCount">0</span>
+        </div>
+    </header>
+
+    <!-- 메인 배너 -->
+    <section class="hero">
+        <div>
+            <h1>식물에 새 옷을 입혀주세요</h1>
+            <p>자연을 닮은 디자인, 당신의 공간을 채우는 따뜻한 감성 화분</p>
+        </div>
+    </section>
+
+    <!-- 상품 목록 영역 -->
+    <div class="container">
+        <h2 class="section-title">Best Collection</h2>
+        
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterProducts('all')">전체</button>
+            <button class="filter-btn" onclick="filterProducts('ceramic')">도자기</button>
+            <button class="filter-btn" onclick="filterProducts('terracotta')">토기</button>
+            <button class="filter-btn" onclick="filterProducts('glass')">유리/수경</button>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+            <!-- 자바스크립트로 상품이 여기에 들어갑니다 -->
+        </div>
+    </div>
+
+    <!-- 푸터 -->
+    <footer>
+        <p>&copy; 2023 초록담기 (Chorok Damgi). All rights reserved.</p>
+        <p>문의: contact@chorokdamgi.com | 서울시 강남구 테헤란로</p>
+    </footer>
+
+    <script>
+        /* --- 자바스크립트 로직 --- */
+        
+        // 1. 상품 데이터 (가상의 데이터베이스)
+        const products = [
+            { id: 1, name: "모던 화이트 세라믹", price: 25000, category: "ceramic", img: "images/pot1.png" },
+            { id: 2, name: "클래식 이태리 토기", price: 18000, category: "terracotta", img: "https://images.unsplash.com/photo-1459156212016-c812468e2115?auto=format&fit=crop&w=500&q=60" },
+            { id: 3, name: "투명 수경재배 화병", price: 12000, category: "glass", img: "https://images.unsplash.com/photo-1597053362432-83c230d34d04?auto=format&fit=crop&w=500&q=60" },
+            { id: 4, name: "샌드 베이지 팟", price: 32000, category: "ceramic", img: "https://images.unsplash.com/photo-1509937528035-ad76254b0356?auto=format&fit=crop&w=500&q=60" },
+            { id: 5, name: "미니 다육이 화분 세트", price: 15000, category: "ceramic", img: "https://images.unsplash.com/photo-1520483691742-bdea60be70d9?auto=format&fit=crop&w=500&q=60" },
+            { id: 6, name: "빈티지 브라운 토기", price: 21000, category: "terracotta", img: "https://images.unsplash.com/photo-1598880940080-8a56885a632d?auto=format&fit=crop&w=500&q=60" }
+        ];
+
+        let cartItemCount = 0;
+
+        // 2. 상품 화면에 그리기 함수
+        function renderProducts(filterCategory) {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = ''; // 기존 내용 비우기
+
+            products.forEach(product => {
+                // 카테고리 필터링
+                if (filterCategory === 'all' || product.category === filterCategory) {
+                    const card = document.createElement('div');
+                    card.className = 'product-card';
+                    card.innerHTML = `
+                        <img src="${product.img}" alt="${product.name}" class="product-img">
+                        <div class="product-info">
+                            <h3 class="product-name">${product.name}</h3>
+                            <span class="product-price">${product.price.toLocaleString()}원</span>
+                            <button class="add-btn" onclick="addToCart('${product.name}')">장바구니 담기</button>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                }
+            });
+        }
+
+        // 3. 필터 버튼 클릭 이벤트
+        function filterProducts(category) {
+            // 버튼 스타일 활성화 처리
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // 상품 다시 그리기
+            renderProducts(category);
+        }
+
+        // 4. 장바구니 담기 기능
+        function addToCart(productName) {
+            cartItemCount++;
+            document.getElementById('cartCount').innerText = cartItemCount;
+            alert(`${productName} 상품이 장바구니에 담겼습니다!`);
+        }
+
+        // 초기 실행: 모든 상품 보여주기
+        renderProducts('all');
+    </script>
+</body>
+</html>
